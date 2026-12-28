@@ -776,7 +776,7 @@ export function mountRfqBuilder(ctx) {
               <h3 class="pr-picker-title">Select PR items</h3>
               <p class="pr-picker-sub">Showing all approved open requisitions — filter, search, and select directly.</p>
             </div>
-            <button type="button" class="pr-picker-close" id="prPickClose" aria-label="Close">✕</button>
+            <button type="button" class="pr-picker-close" id="prPickClose" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
           </div>
 
           <div class="pr-picker-toolbar">
@@ -1054,7 +1054,7 @@ export function mountRfqBuilder(ctx) {
                         <td>${esc(it.plant)}</td>
                         <td><strong>BDT ${it.totalLakh.toFixed(2)} L</strong></td>
                         <td>${esc(it.delivery)}</td>
-                        <td style="text-align:right"><button type="button" class="btn btn-outline btn-xs" data-rm-pr="${idx}">✕</button></td>
+                        <td style="text-align:right"><button type="button" class="btn btn-outline btn-xs" data-rm-pr="${idx}" aria-label="Remove PR"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:12px;height:12px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></td>
                       </tr>
                     `).join('')}
                   </tbody>
@@ -1150,7 +1150,7 @@ export function mountRfqBuilder(ctx) {
                         <td class="pr-picker-num"><strong>${totalVal.toLocaleString('en-IN')}</strong></td>
                         <td><div class="cell-primary">${esc(si.plantCode)}</div><div class="cell-sub">${esc(si.plantName)}</div></td>
                         <td>${esc(si.needBy)}</td>
-                        <td style="text-align:right"><button type="button" class="btn btn-outline btn-xs" data-rm-spot="${idx}" title="Remove line">✕</button></td>
+                        <td style="text-align:right"><button type="button" class="btn btn-outline btn-xs" data-rm-spot="${idx}" title="Remove line" aria-label="Remove line"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:12px;height:12px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></td>
                       </tr>
                     `;
                   }).join('')}
@@ -1185,7 +1185,7 @@ export function mountRfqBuilder(ctx) {
                   <h3 class="pv-title">Technical Mapping</h3>
                   <div class="pv-sub">Line ${activeLineIdx + 1} • ${esc(activeLine.name)}</div>
                 </div>
-                <button type="button" class="pv-close-btn" id="pvCloseBtn" aria-label="Close preview">✕</button>
+                <button type="button" class="pv-close-btn" id="pvCloseBtn" aria-label="Close preview"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
               </div>
               <div class="pv-info-box">
                 <div class="full">Template: <strong>${esc(activeLine.specTpl || 'Refined sugar (TS-01)')}</strong></div>
@@ -1212,7 +1212,7 @@ export function mountRfqBuilder(ctx) {
                   <h3 class="pv-title">Price Lines Mapping</h3>
                   <div class="pv-sub">Line ${activeLineIdx + 1} • ${esc(activeLine.name)}</div>
                 </div>
-                <button type="button" class="pv-close-btn" id="pvCloseBtn" aria-label="Close preview">✕</button>
+                <button type="button" class="pv-close-btn" id="pvCloseBtn" aria-label="Close preview"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
               </div>
               <div class="pv-info-box">
                 <div class="full">Template: <strong>${esc(activeLine.priceTpl || 'Local supply, standard')}</strong></div>
@@ -1240,7 +1240,7 @@ export function mountRfqBuilder(ctx) {
                   <h3 class="pv-title">Cost Sheet Mapping</h3>
                   <div class="pv-sub">Line ${activeLineIdx + 1} • ${esc(activeLine.name)}</div>
                 </div>
-                <button type="button" class="pv-close-btn" id="pvCloseBtn" aria-label="Close preview">✕</button>
+                <button type="button" class="pv-close-btn" id="pvCloseBtn" aria-label="Close preview"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
               </div>
               <div class="pv-info-box">
                 <div class="full">Template: <strong>${esc(activeLine.costTpl || 'Ingredient breakdown')}</strong></div>

@@ -51,7 +51,7 @@ export const ROUTE_META = {
 	'eval-tech': { crumb: ['Evaluations', 'Technical'], pill: 'Core ERP • 17 Dec 2026', pillTone: 'amber' },
 	'eval-tech-sheet': { crumb: ['Evaluations', 'Technical', 'Comparison sheet'], pill: 'Core ERP • 17 Dec 2026', pillTone: 'green' },
 	'eval-comm': { crumb: ['Evaluations', 'Commercial'], pill: 'Core ERP • 17 Dec 2026', pillTone: 'amber' },
-	'eval-comm-sheet': { crumb: ['Evaluations', 'Commercial', 'Comparison'], pill: 'SAP S/4HANA • 17 Dec 2026', pillTone: 'amber' },
+	'eval-comm-sheet': { crumb: ['Evaluations', 'Commercial', 'Comparison'], pill: 'Core ERP (Oracle / SAP) • 17 Dec 2026', pillTone: 'amber' },
 	awards: { crumb: ['Northwind Foods & Beverages', 'Award to ERP'], pill: 'Core ERP • 2:01 PM', pillTone: 'green' },
 	vendors: { crumb: ['Northwind Foods & Beverages', 'Vendors'], pill: 'Core ERP • 2:01 PM', pillTone: 'green' },
 	orders: { crumb: ['Orders', 'POs and invoices'], pill: 'Core ERP • 2:01 PM', pillTone: 'green' },

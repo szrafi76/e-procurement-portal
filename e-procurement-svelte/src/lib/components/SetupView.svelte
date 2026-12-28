@@ -594,7 +594,7 @@
 		<aside class="ve-drawer wide" role="dialog" aria-modal="true">
 			<div class="ve-drawer-head">
 				<div><h2 class="ve-drawer-title">{tplDrawer.editRef ? 'Edit template' : 'New template'}</h2></div>
-				<button type="button" class="ve-drawer-close" onclick={() => (tplDrawer = null)}>✕</button>
+				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (tplDrawer = null)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 			<div class="ve-drawer-body">
 				<div class="spec-form-2col ve-field">
@@ -679,7 +679,7 @@
 		<aside class="ve-drawer" role="dialog" aria-modal="true">
 			<div class="ve-drawer-head">
 				<div><h2 class="ve-drawer-title">{setDrawer.editRef ? 'Edit technical approver set' : 'New technical approver set'}</h2></div>
-				<button type="button" class="ve-drawer-close" onclick={() => (setDrawer = null)}>✕</button>
+				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (setDrawer = null)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 			<div class="ve-drawer-body">
 				<div class="ve-field">
@@ -702,8 +702,9 @@
 								disabled={setDrawer.rows.length === 1}
 								onclick={() => { if (setDrawer.rows.length > 1) setDrawer.rows.splice(idx, 1); }}
 								title="Remove"
+								aria-label="Remove approver"
 							>
-								✕
+								<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:13px;height:13px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
 							</button>
 						</div>
 					{/each}
@@ -730,7 +731,7 @@
 		<aside class="ve-drawer" role="dialog" aria-modal="true">
 			<div class="ve-drawer-head">
 				<div><h2 class="ve-drawer-title">{ntfDrawer.ruleRef.name}</h2></div>
-				<button type="button" class="ve-drawer-close" onclick={() => (ntfDrawer = null)}>✕</button>
+				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (ntfDrawer = null)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 			<div class="ve-drawer-body">
 				<div class="ve-field">

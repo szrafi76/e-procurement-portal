@@ -1,5 +1,94 @@
 <script>
+	import { onMount } from 'svelte';
 	import { appState, getNow12Hour, openModal, closeModal, showToast } from '$lib/stores/app.svelte.js';
+
+	const DEFAULT_PORTAL_ACCOUNTS = [
+		{ id: 'V-210045', name: 'Delta Agro Foods', erpCode: '210045', contactName: 'Rashed Karim', email: 'sales@deltaagro.example', password: 'Password@123', otpCode: '', mustChangePassword: false, portalStatus: 'Active', failedAttempts: 0, lastLogin: '27 Dec 2026, 8:55 AM' },
+		{ id: 'V-210102', name: 'Bengal Dairy Ingredients', erpCode: '210102', contactName: 'Nusrat Chowdhury', email: 'sales@bengaldairy.example', password: 'OTP-482910', otpCode: 'OTP-482910', mustChangePassword: true, portalStatus: 'First Login Pending', failedAttempts: 0, lastLogin: 'Never' },
+		{ id: 'V-210177', name: 'Rupsha Trading', erpCode: '210177', contactName: 'Arif Chowdhury', email: 'arif@rupsha.example', password: 'OTP-771204', otpCode: 'OTP-771204', mustChangePassword: false, portalStatus: 'Locked (5 failed)', failedAttempts: 5, lastLogin: '21 Dec 2026, 4:10 PM' },
+		{ id: 'V-210190', name: 'Hygiene Chem Bangladesh', erpCode: '210190', contactName: 'Kamrul Hasan', email: 'bids@hygienechem.example', password: 'Password@123', otpCode: '', mustChangePassword: false, portalStatus: 'Disabled', failedAttempts: 0, lastLogin: '10 Dec 2026, 11:25 AM' }
+	];
+
+	let portalAccounts = $state(JSON.parse(JSON.stringify(DEFAULT_PORTAL_ACCOUNTS)));
+	let portalQuery = $state('');
+	let portalStatusFilter = $state('');
+
+	async function loadPortalAccounts() {
+		try {
+			const res = await fetch('/api/portal-access', { cache: 'no-store' });
+			if (res.ok) {
+				const data = await res.json();
+				if (data?.ok && Array.isArray(data.accounts) && data.accounts.length > 0) {
+					portalAccounts = data.accounts;
+				}
+			}
+		} catch {
+			// keep defaults
+		}
+	}
+
+	async function savePortalAccounts() {
+		try {
+			await fetch('/api/portal-access', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ accounts: portalAccounts })
+			});
+		} catch {
+			// ignore offline
+		}
+	}
+
+	onMount(() => {
+		loadPortalAccounts();
+	});
+
+	const portalLockedCount = $derived(portalAccounts.filter((a) => a.portalStatus === 'Locked (5 failed)').length);
+	const filteredPortalAccounts = $derived(
+		portalAccounts.filter((a) => {
+			const mStatus = !portalStatusFilter || a.portalStatus === portalStatusFilter;
+			const low = portalQuery.trim().toLowerCase();
+			const mQ = !low || `${a.name} ${a.email} ${a.erpCode} ${a.portalStatus}`.toLowerCase().includes(low);
+			return mStatus && mQ;
+		})
+	);
+
+	function portalStatusTone(st) {
+		if (st === 'Active') return 'green';
+		if (st === 'First Login Pending') return 'amber';
+		if (st === 'Locked (5 failed)') return 'red';
+		return 'gray';
+	}
+
+	function toggleAccountStatus(acc) {
+		if (acc.portalStatus === 'Disabled') {
+			acc.portalStatus = acc.mustChangePassword ? 'First Login Pending' : 'Active';
+			acc.failedAttempts = 0;
+			showToast(`${acc.name} portal login enabled.`);
+		} else {
+			acc.portalStatus = 'Disabled';
+			showToast(`${acc.name} portal login disabled.`, 'info');
+		}
+		savePortalAccounts();
+	}
+
+	function unlockAccount(acc) {
+		acc.failedAttempts = 0;
+		acc.portalStatus = acc.mustChangePassword ? 'First Login Pending' : 'Active';
+		savePortalAccounts();
+		showToast(`${acc.name} unlocked and ready to sign in.`);
+	}
+
+	function resendOtp(acc) {
+		const otp = `OTP-${Math.floor(100000 + Math.random() * 900000)}`;
+		acc.otpCode = otp;
+		acc.password = otp;
+		acc.mustChangePassword = true;
+		acc.failedAttempts = 0;
+		acc.portalStatus = 'First Login Pending';
+		savePortalAccounts();
+		showToast(`One-Time Password (${otp}) resent to ${acc.email} via Email + SMS.`);
+	}
 
 	const allGroups = [
 		'Buildings and utilities', 'Cleaning chemicals', 'Cocoa', 'Dairy',
@@ -135,9 +224,106 @@
 			<button type="button" class={['te-tab-pill', tab === 'approved' && 'active']} onclick={() => (appState.vendorTab = 'approved')}>
 				Approved <span class="te-tab-count">{countApproved}</span>
 			</button>
+			<button
+				type="button"
+				class={['te-tab-pill', tab === 'portal' && 'active']}
+				onclick={() => {
+					appState.vendorTab = 'portal';
+					loadPortalAccounts();
+				}}
+			>
+				Portal Access <span class={['te-tab-count', portalLockedCount > 0 && 'amber']}>{portalAccounts.length}</span>
+			</button>
 		</div>
 	</div>
 
+	{#if tab === 'portal'}
+		<div class="te-card">
+			<div class="te-toolbar">
+				<div class="te-tb-left">
+					<input type="text" class="te-search" bind:value={portalQuery} placeholder="Search vendor name, login email, ERP code..." autocomplete="off" />
+					<div class="te-select-wrap">
+						<select class="te-select" bind:value={portalStatusFilter} aria-label="Filter by portal status">
+							<option value="">All Portal Statuses</option>
+							<option value="Active">Active</option>
+							<option value="First Login Pending">First Login Pending</option>
+							<option value="Locked (5 failed)">Locked (5 failed)</option>
+							<option value="Disabled">Disabled</option>
+						</select>
+						{@render chev()}
+					</div>
+				</div>
+				<div class="te-tb-right">
+					<button type="button" class="te-export-btn" onclick={loadPortalAccounts}>
+						Refresh Status
+					</button>
+				</div>
+			</div>
+
+			<div class="te-table-wrap">
+				<table class="te-table">
+					<thead>
+						<tr>
+							<th>Vendor</th>
+							<th>Login Email (Invited ID)</th>
+							<th>ERP Code</th>
+							<th>Failed Attempts</th>
+							<th>Last Login</th>
+							<th>Portal Status</th>
+							<th style="text-align:right">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#if filteredPortalAccounts.length === 0}
+							<tr><td colspan="7" class="te-empty">No vendor portal accounts match your filter.</td></tr>
+						{:else}
+							{#each filteredPortalAccounts as acc (acc.id)}
+								<tr class={acc.portalStatus === 'Locked (5 failed)' ? 'accent-amber' : acc.portalStatus === 'Active' ? 'accent-green' : 'accent-slate'}>
+									<td>
+										<div class="te-row-title" style="font-size:12.5px">{acc.name}</div>
+										<div class="te-time" style="margin-top:2px">{acc.contactName || 'Authorized Bidder'}</div>
+									</td>
+									<td>
+										<div style="font-weight:600;color:#2563EB;font-size:12.5px">{acc.email}</div>
+										{#if acc.otpCode}
+											<div class="te-time" style="margin-top:2px">Temp OTP: {acc.otpCode}</div>
+										{/if}
+									</td>
+									<td style="font-weight:700;color:#0F172A">{acc.erpCode}</td>
+									<td style="font-weight:700;color:{(acc.failedAttempts || 0) >= 5 ? '#DC2626' : '#475569'}">
+										{acc.failedAttempts || 0} / 5
+									</td>
+									<td class="te-time">{acc.lastLogin || 'Never'}</td>
+									<td>
+										<span class={['te-status-pill', portalStatusTone(acc.portalStatus)]}>
+											{acc.portalStatus}
+										</span>
+									</td>
+									<td style="text-align:right;white-space:nowrap">
+										{#if acc.portalStatus === 'Locked (5 failed)'}
+											<button type="button" class="te-btn-primary" style="margin-right:6px" onclick={() => unlockAccount(acc)}>
+												Unlock
+											</button>
+										{/if}
+										<button type="button" class="te-btn-outline" style="margin-right:6px" onclick={() => resendOtp(acc)}>
+											Resend OTP
+										</button>
+										<button type="button" class="te-btn-outline" onclick={() => toggleAccountStatus(acc)}>
+											{acc.portalStatus === 'Disabled' ? 'Enable' : 'Disable'}
+										</button>
+									</td>
+								</tr>
+							{/each}
+						{/if}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="te-footer">
+				<span class="te-foot-text">1–{filteredPortalAccounts.length} of {filteredPortalAccounts.length} vendor login accounts • Synced with Vendor Portal</span>
+			</div>
+		</div>
+	{:else}
 	<div class="te-card">
 		<div class="te-toolbar">
 			<div class="te-tb-left">
@@ -242,6 +428,7 @@
 			</div>
 		</div>
 	</div>
+	{/if}
 </div>
 
 {#if drawerOpen}
@@ -256,7 +443,7 @@
 					<h2 class="ve-drawer-title">New enlistment request</h2>
 					<p class="ve-drawer-sub">Send onboarding invitation &amp; KYC compliance portal link</p>
 				</div>
-				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (drawerOpen = false)}>✕</button>
+				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (drawerOpen = false)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 
 			<div class="ve-drawer-body">

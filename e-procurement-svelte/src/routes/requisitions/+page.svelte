@@ -374,7 +374,7 @@
 				</div>
 				<button type="button" class="btn btn-primary btn-sm" onclick={combineRfq}>+ Create Combined RFQ</button>
 				<button type="button" class="btn btn-outline btn-sm" onclick={doExport}>Export CSV</button>
-				<button type="button" class="btn btn-outline btn-xs" onclick={clearAll} title="Clear selection">✕</button>
+				<button type="button" class="btn btn-outline btn-xs" onclick={clearAll} title="Clear selection" aria-label="Clear selection"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:12px;height:12px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 		</div>
 	{/if}

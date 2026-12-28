@@ -8292,7 +8292,7 @@ window.EPROC_VIEWS = (function () {
                 </div>
               </div>
               <div class="lp-footer-bottom">
-                <span>© 2026 - All right reserved by Neoscoder</span>
+                <span>© 2026 Neoscoder Ltd. All rights reserved.</span>
                 <span>24/7 Enterprise Support Active</span>
               </div>
             </div>
@@ -8383,7 +8383,7 @@ window.EPROC_VIEWS = (function () {
               </div>
             </div>
 
-            <div class="lg-left-foot">Central Procurement Governance • © 2026 · All right reserved by Neoscoder Ltd.</div>
+            <div class="lg-left-foot">Central Procurement Governance • © 2026 Neoscoder Ltd. All rights reserved.</div>
           </div>
 
           <div class="lg-right">

@@ -117,7 +117,7 @@
 				</svg>
 			</div>
 			<div class="brand-text">
-				<span class="brand-title">E-Procurement</span>
+				<span class="brand-title">ProcureFlow</span>
 				<span class="brand-sub">Enterprise Suite</span>
 			</div>
 		</a>
@@ -137,6 +137,7 @@
 	<div class="entity-switcher-wrap">
 		<button
 			class="entity-switcher"
+			class:open={entityOpen}
 			type="button"
 			aria-haspopup="listbox"
 			aria-expanded={entityOpen}
@@ -205,7 +206,11 @@
 			</button>
 
 			<div class="nav-expandable" class:open={openGroups.rfqs}>
-				<button class="nav-item" onclick={() => toggleGroup('rfqs', 'rfqs')}>
+				<button
+					class="nav-item"
+					class:parent-active={['rfqs', 'rfqs-live', 'rfqs-ready', 'rfq-builder'].includes(currentRoute)}
+					onclick={() => toggleGroup('rfqs', 'rfqs')}
+				>
 					<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
 						<path d="M14 2v6h6M8 13h8M8 17h5" />
@@ -233,7 +238,11 @@
 		<div class="nav-group">
 			<div class="nav-section-label">Evaluation</div>
 			<div class="nav-expandable" class:open={openGroups.evaluations}>
-				<button class="nav-item" onclick={() => toggleGroup('evaluations', 'eval-tech')}>
+				<button
+					class="nav-item"
+					class:parent-active={['eval-tech', 'eval-tech-sheet', 'eval-comm', 'eval-comm-sheet'].includes(currentRoute)}
+					onclick={() => toggleGroup('evaluations', 'eval-tech')}
+				>
 					<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M12 3v18M5 8l7-3 7 3M3 14l2-6 2 6a2 2 0 01-4 0zM17 14l2-6 2 6a2 2 0 01-4 0z" />
 					</svg>
@@ -280,7 +289,11 @@
 				<span class="nav-label">Vendors</span>
 			</button>
 			<div class="nav-expandable" class:open={openGroups.orders}>
-				<button class="nav-item" onclick={() => toggleGroup('orders', 'orders')}>
+				<button
+					class="nav-item"
+					class:parent-active={['orders', 'complaints', 'samples'].includes(currentRoute)}
+					onclick={() => toggleGroup('orders', 'orders')}
+				>
 					<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 						<rect x="1" y="3" width="15" height="13" rx="1" />
 						<path d="M16 8h4l3 3v5h-7V8z" />
@@ -309,7 +322,11 @@
 		<div class="nav-group">
 			<div class="nav-section-label">Admin</div>
 			<div class="nav-expandable" class:open={openGroups.specs}>
-				<button class="nav-item" onclick={() => toggleGroup('specs', 'specs-tech')}>
+				<button
+					class="nav-item"
+					class:parent-active={['specs-tech', 'specs-comm', 'specs-cost'].includes(currentRoute)}
+					onclick={() => toggleGroup('specs', 'specs-tech')}
+				>
 					<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
 					</svg>
@@ -332,7 +349,11 @@
 			</div>
 
 			<div class="nav-expandable" class:open={openGroups.setup}>
-				<button class="nav-item" onclick={() => toggleGroup('setup', 'setup-erp')}>
+				<button
+					class="nav-item"
+					class:parent-active={currentRoute.startsWith('setup-')}
+					onclick={() => toggleGroup('setup', 'setup-erp')}
+				>
 					<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 						<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
 					</svg>
@@ -380,6 +401,7 @@
 		<div class="user-menu-wrap">
 			<button
 				class="user-card user-card-trigger"
+				class:open={logoutOpen}
 				id="userLogoutBtn"
 				type="button"
 				aria-haspopup="menu"

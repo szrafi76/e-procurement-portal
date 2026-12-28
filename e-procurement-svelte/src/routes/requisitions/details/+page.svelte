@@ -18,7 +18,7 @@
 				<span class="status-badge status-green"><span class="status-dot"></span>{pr.status}</span>
 			</div>
 			<p class="pr-sub">
-				Item 10 &amp; 20 · Material {pr.code} · Purchase Group {pr.pg} ({pr.pgDesc}) · Synced from SAP S/4HANA
+				Item 10 &amp; 20 · Material {pr.code} · Purchase Group {pr.pg} ({pr.pgDesc}) · Synced from Core ERP (Oracle / SAP)
 			</p>
 		</div>
 	</div>

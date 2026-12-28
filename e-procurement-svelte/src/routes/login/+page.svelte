@@ -1,4 +1,5 @@
 <script>
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { setAuthenticated, showToast } from '$lib/stores/app.svelte.js';
 
@@ -6,6 +7,21 @@
 	let password = $state('••••••••••');
 	let remember = $state(true);
 	let showPass = $state(false);
+	let theme = $state('dark');
+
+	onMount(() => {
+		try {
+			const saved = localStorage.getItem('pf_theme');
+			if (saved === 'light' || saved === 'dark') theme = saved;
+		} catch {}
+	});
+
+	function toggleTheme() {
+		theme = theme === 'dark' ? 'light' : 'dark';
+		try {
+			localStorage.setItem('pf_theme', theme);
+		} catch {}
+	}
 
 	function handleSubmit(e) {
 		e.preventDefault();
@@ -15,26 +31,41 @@
 	}
 </script>
 
-<div class="lg-page">
+<div class="lg-page" data-theme={theme}>
 	<div class="lg-blob tr" aria-hidden="true"></div>
 	<div class="lg-blob bl" aria-hidden="true"></div>
 
-	<header
-		class="lg-topbar"
-		id="lgHomeLink"
-		style="cursor:pointer"
-		title="Back to Landing page"
-		onclick={() => goto('/landing')}
-	>
-		<div class="lg-brand-mark" aria-hidden="true">
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-				<path d="M12 3L4 7.5l8 4.5 8-4.5L12 3z" />
-				<path d="M4 12l8 4.5 8-4.5" />
-				<path d="M4 16.5l8 4.5 8-4.5" />
-			</svg>
-		</div>
-		<span class="lg-brand-text">E-Procurement Portal<span class="lg-brand-sep">/</span></span>
-		<span class="lg-brand-org">Akij Venture Ltd (AVL)</span>
+	<header class="lg-topbar" id="lgHomeLink">
+		<button type="button" class="lg-home-btn" title="Back to Landing page" onclick={() => goto('/landing')}>
+			<span class="lg-brand-mark" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 3L4 7.5l8 4.5 8-4.5L12 3z" />
+					<path d="M4 12l8 4.5 8-4.5" />
+					<path d="M4 16.5l8 4.5 8-4.5" />
+				</svg>
+			</span>
+			<span class="lg-brand-text">ProcureFlow<span class="lg-brand-sep">/</span></span>
+			<span class="lg-brand-org">Akij Venture Ltd (AVL)</span>
+		</button>
+
+		<button
+			type="button"
+			class="lg-theme-btn"
+			onclick={toggleTheme}
+			aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+			title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+		>
+			{#if theme === 'dark'}
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+				</svg>
+			{:else}
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+				</svg>
+			{/if}
+		</button>
 	</header>
 
 	<div class="lg-card">
@@ -89,7 +120,7 @@
 				</div>
 			</div>
 
-			<div class="lg-left-foot">Central Procurement Governance • © 2026 · All right reserved by Neoscoder Ltd.</div>
+			<div class="lg-left-foot">Central Procurement Governance • © 2026 Neoscoder Ltd. All rights reserved.</div>
 		</div>
 
 		<div class="lg-right">
@@ -117,7 +148,6 @@
 						type="text"
 						bind:value={email}
 						placeholder="name@akijfood.com"
-						required
 						autocomplete="username"
 					/>
 				</div>
@@ -139,7 +169,6 @@
 							id="lgPass"
 							type={showPass ? 'text' : 'password'}
 							bind:value={password}
-							required
 							autocomplete="current-password"
 						/>
 						<button
@@ -180,3 +209,63 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	.lg-topbar { justify-content: space-between; }
+	.lg-home-btn { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; border: none; cursor: pointer; }
+	.lg-theme-btn {
+		width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center;
+		border: 1px solid #DCE5F2; background: #FFFFFF; color: #334155; cursor: pointer;
+		transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+	}
+	.lg-theme-btn:hover { transform: scale(1.06); border-color: #93C5FD; color: #1D4ED8; }
+	.lg-theme-btn svg { width: 17px; height: 17px; }
+
+	/* Dark Obsidian Bridge (Matches Landing Page Theme) */
+	.lg-page[data-theme='dark'] { background: #030612; color: #F8FAFC; transition: background .25s ease, color .25s ease; }
+	.lg-page[data-theme='dark'] .lg-blob.tr { background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0%, rgba(3, 6, 18, 0) 70%); }
+	.lg-page[data-theme='dark'] .lg-blob.bl { background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, rgba(3, 6, 18, 0) 70%); }
+	.lg-page[data-theme='dark'] .lg-brand-mark { background: linear-gradient(135deg, #06B6D4, #2563EB, #7C3AED); }
+	.lg-page[data-theme='dark'] .lg-brand-text { color: #FFFFFF; }
+	.lg-page[data-theme='dark'] .lg-brand-sep { color: #475569; }
+	.lg-page[data-theme='dark'] .lg-brand-org { color: #67E8F9; }
+	.lg-page[data-theme='dark'] .lg-theme-btn { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); color: #FDE047; }
+	.lg-page[data-theme='dark'] .lg-theme-btn:hover { border-color: rgba(56,189,248,0.5); color: #FEF08A; }
+
+	.lg-page[data-theme='dark'] .lg-card {
+		background: #0B1120; border-color: rgba(255,255,255,0.12);
+		box-shadow: 0 32px 90px -20px rgba(0, 0, 0, 0.8), 0 0 60px -28px rgba(37, 99, 235, 0.45);
+	}
+	.lg-page[data-theme='dark'] .lg-left { background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(6, 10, 22, 0.98)); border: 1px solid rgba(255,255,255,0.06); }
+	.lg-page[data-theme='dark'] .lg-hero-title { color: #FFFFFF; }
+	.lg-page[data-theme='dark'] .lg-hero-title .blue {
+		background: linear-gradient(100deg, #67E8F9, #60A5FA, #C084FC);
+		-webkit-background-clip: text; background-clip: text; color: transparent;
+	}
+	.lg-page[data-theme='dark'] .lg-hero-sub,
+	.lg-page[data-theme='dark'] .lg-feat-desc,
+	.lg-page[data-theme='dark'] .lg-signin-sub { color: #94A3B8; }
+	.lg-page[data-theme='dark'] .lg-feat { background: rgba(255,255,255,0.035); border-color: rgba(255,255,255,0.08); }
+	.lg-page[data-theme='dark'] .lg-feat-title,
+	.lg-page[data-theme='dark'] .lg-ms-text,
+	.lg-page[data-theme='dark'] .lg-signin-title,
+	.lg-page[data-theme='dark'] .lg-label { color: #F8FAFC; }
+	.lg-page[data-theme='dark'] .lg-feat-ic.blue { background: rgba(56,189,248,0.14); color: #67E8F9; }
+	.lg-page[data-theme='dark'] .lg-feat-ic.green { background: rgba(16,185,129,0.14); color: #6EE7B7; }
+	.lg-page[data-theme='dark'] .lg-left-foot { color: #94A3B8; }
+	.lg-page[data-theme='dark'] .lg-ms-div { background: rgba(255,255,255,0.14); }
+	.lg-page[data-theme='dark'] .lg-dir-pill { background: rgba(56,189,248,0.14); color: #67E8F9; border: 1px solid rgba(56,189,248,0.28); }
+	.lg-page[data-theme='dark'] .lg-forgot { color: #67E8F9; }
+	.lg-page[data-theme='dark'] .lg-input { background: #060A16; border-color: rgba(255,255,255,0.14); color: #FFFFFF; }
+	.lg-page[data-theme='dark'] .lg-input:focus { border-color: #22D3EE; box-shadow: 0 0 0 3px rgba(34,211,238,0.16); }
+	.lg-page[data-theme='dark'] .lg-eye-btn { color: #94A3B8; }
+	.lg-page[data-theme='dark'] .lg-eye-btn:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+	.lg-page[data-theme='dark'] .lg-remember { color: #CBD5E1; }
+	.lg-page[data-theme='dark'] .lg-submit-btn {
+		background: linear-gradient(115deg, #06B6D4, #2563EB, #7C3AED);
+		box-shadow: 0 0 26px -6px rgba(59,130,246,0.65);
+	}
+	.lg-page[data-theme='dark'] .lg-submit-btn:hover { filter: brightness(1.06); }
+	.lg-page[data-theme='dark'] .lg-sso-note { border-top-color: rgba(255,255,255,0.08); color: #94A3B8; }
+	.lg-page[data-theme='dark'] .lg-sso-note svg { color: #34D399; }
+</style>

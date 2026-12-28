@@ -191,7 +191,7 @@
 				<div class="smart-search-right">
 					{#if appState.apQuery}
 						<span class="smart-search-count">{filtered.length} {filtered.length === 1 ? 'match' : 'matches'}</span>
-						<button type="button" class="smart-search-clear" title="Clear search" onclick={() => (appState.apQuery = '')}>✕</button>
+						<button type="button" class="smart-search-clear" title="Clear search" aria-label="Clear search" onclick={() => (appState.apQuery = '')}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:12px;height:12px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 					{:else}
 						<span class="smart-search-kbd">Ctrl K</span>
 					{/if}
@@ -324,7 +324,7 @@
 				<button type="button" class="btn btn-danger-soft btn-sm" onclick={() => openDecideDrawer(selected, 'reject')}>
 					Reject Selected
 				</button>
-				<button type="button" class="btn btn-outline btn-xs" onclick={clearSelection} title="Clear selection">✕</button>
+				<button type="button" class="btn btn-outline btn-xs" onclick={clearSelection} title="Clear selection" aria-label="Clear selection"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:12px;height:12px;display:block" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 		</div>
 	{/if}

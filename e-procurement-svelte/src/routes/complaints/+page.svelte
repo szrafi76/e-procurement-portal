@@ -206,7 +206,7 @@
 					<h2 class="ve-drawer-title">New complaint</h2>
 					<p class="ve-drawer-sub">Send non-conformance complaint &amp; attach QA evidence</p>
 				</div>
-				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (drawerOpen = false)}>✕</button>
+				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (drawerOpen = false)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 
 			<div class="ve-drawer-body">

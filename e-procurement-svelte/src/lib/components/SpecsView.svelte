@@ -462,7 +462,7 @@
 		<aside class="ve-drawer" role="dialog" aria-modal="true">
 			<div class="ve-drawer-head">
 				<div><h2 class="ve-drawer-title">{headDrawer.editRef ? 'Edit head' : 'New head'}</h2></div>
-				<button type="button" class="ve-drawer-close" onclick={() => (headDrawer = null)}>✕</button>
+				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (headDrawer = null)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 			<div class="ve-drawer-body">
 				<div class="ve-field">
@@ -553,7 +553,7 @@
 		<aside class="ve-drawer" role="dialog" aria-modal="true">
 			<div class="ve-drawer-head">
 				<div><h2 class="ve-drawer-title">{mapDrawer.editRef ? 'Edit mapping' : 'New mapping'}</h2></div>
-				<button type="button" class="ve-drawer-close" onclick={() => (mapDrawer = null)}>✕</button>
+				<button type="button" class="ve-drawer-close" aria-label="Close" onclick={() => (mapDrawer = null)}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:14px;height:14px" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
 			</div>
 			<div class="ve-drawer-body">
 				<div class="ve-field">
