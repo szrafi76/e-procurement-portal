@@ -1,0 +1,8 @@
+node_modules/
+.turbo/
+.vercel/
+.svelte-kit/
+build/
+.env
+.env.*
+!.env.example

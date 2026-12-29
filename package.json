@@ -1,0 +1,14 @@
+{
+  "name": "e-procurement-portal",
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "workspaces": [
+    "e-procurement-svelte"
+  ],
+  "scripts": {
+    "build": "turbo run build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.7"
+  }
+}
