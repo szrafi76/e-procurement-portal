@@ -70,9 +70,68 @@ export const ROUTE_META = {
 	settings: { crumb: ['Admin', 'Settings'], pill: 'Core ERP • 17 Dec 2026', pillTone: 'green' }
 };
 
+const DEFAULT_USER_PROFILES = {
+	md: {
+		name: 'Nasreen Haque',
+		first: 'Nasreen',
+		role: 'Managing Director',
+		initials: 'NH',
+		email: 'nasreen.haque@northwind.eproc.app',
+		phone: '+880 1711-002244',
+		employeeId: 'AVL-EMP-0012',
+		department: 'Executive Management',
+		plant: 'Head Office — Dhaka',
+		dofpLimit: 'Unlimited (Board Authority)',
+		bio: 'Executive approver for strategic sourcing, sealed tenders, and ERP PO releases.'
+	},
+	buyer: {
+		name: 'Rafi Zaman',
+		first: 'Rafi',
+		role: 'Buyer',
+		initials: 'RZ',
+		email: 'rafi@akijfood.com',
+		phone: '+880 1711-556677',
+		employeeId: 'AVL-EMP-0148',
+		department: 'Supply Chain & Procurement',
+		plant: 'Gazipur Refinery P100',
+		dofpLimit: 'Up to BDT 25 Lakh',
+		bio: 'Senior procurement specialist managing combined RFQs, specs, and vendor coordination.'
+	}
+};
+
+const DEFAULT_USER_PREFS = {
+	clock12h: true,
+	bdtCurrency: true,
+	compactRows: false,
+	timezone: 'Asia/Dhaka (GMT+6)',
+	dualCustody: true,
+	autoSync: true,
+	twoFactor: true,
+	sessionTimeout: '30m',
+	notifyApprovals: true,
+	notifyBids: true,
+	notifyPo: true,
+	notifyEmail: true,
+	notifySms: false
+};
+
+function loadStoredJson(key, fallback) {
+	if (typeof localStorage === 'undefined') return clone(fallback);
+	try {
+		const raw = localStorage.getItem(key);
+		if (!raw) return clone(fallback);
+		const parsed = JSON.parse(raw);
+		return { ...clone(fallback), ...parsed };
+	} catch {
+		return clone(fallback);
+	}
+}
+
 export const appState = $state({
 	route: 'landing',
 	userRole: 'md',
+	userProfiles: loadStoredJson('pf_user_profiles', DEFAULT_USER_PROFILES),
+	userPrefs: loadStoredJson('pf_user_prefs', DEFAULT_USER_PREFS),
 	entityId: 'northwind',
 	periodId: 'this_month',
 	activeBarIndex: 4,
@@ -142,6 +201,56 @@ export function getPeriod() {
 
 export function getEntity() {
 	return EPROC_DATA.entities.find((e) => e.id === appState.entityId) || EPROC_DATA.entities[0];
+}
+
+export function getInitials(name = '') {
+	const parts = String(name).trim().split(/\s+/).filter(Boolean);
+	if (parts.length === 0) return 'U';
+	if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+	return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+export function getActiveUser() {
+	const roleKey = appState.userRole || 'md';
+	const base = DEFAULT_USER_PROFILES[roleKey] || EPROC_DATA.users[roleKey] || DEFAULT_USER_PROFILES.md;
+	const saved = appState.userProfiles?.[roleKey] || {};
+	const merged = { ...base, ...saved };
+	if (!merged.first && merged.name) merged.first = merged.name.trim().split(/\s+/)[0];
+	if (!merged.initials && merged.name) merged.initials = getInitials(merged.name);
+	return merged;
+}
+
+export function saveUserProfile(patch) {
+	const roleKey = appState.userRole || 'md';
+	const current = getActiveUser();
+	const nextName = (patch.name ?? current.name).trim() || current.name;
+	const next = {
+		...current,
+		...patch,
+		name: nextName,
+		first: (patch.first ?? nextName.split(/\s+/)[0]).trim() || nextName.split(/\s+/)[0],
+		initials: getInitials(nextName)
+	};
+	appState.userProfiles = {
+		...appState.userProfiles,
+		[roleKey]: next
+	};
+	if (typeof localStorage !== 'undefined') {
+		try {
+			localStorage.setItem('pf_user_profiles', JSON.stringify(appState.userProfiles));
+		} catch {}
+	}
+	return next;
+}
+
+export function saveUserPrefs(patch) {
+	appState.userPrefs = { ...appState.userPrefs, ...patch };
+	if (typeof localStorage !== 'undefined') {
+		try {
+			localStorage.setItem('pf_user_prefs', JSON.stringify(appState.userPrefs));
+		} catch {}
+	}
+	return appState.userPrefs;
 }
 
 export function showToast(msg, type = 'success') {

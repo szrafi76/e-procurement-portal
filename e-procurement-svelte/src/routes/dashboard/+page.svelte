@@ -4,6 +4,7 @@
 	import {
 		appState,
 		ROUTE_TO_PATH,
+		getActiveUser,
 		getPeriod,
 		formatBdtValue,
 		openModal,
@@ -15,7 +16,7 @@
 
 	let periodOpen = $state(false);
 
-	const user = $derived(EPROC_DATA.users[appState.userRole] || EPROC_DATA.users.md);
+	const user = $derived(getActiveUser());
 	const period = $derived(getPeriod());
 
 	const maxVal = $derived(

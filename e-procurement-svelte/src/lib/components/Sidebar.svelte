@@ -3,6 +3,7 @@
 	import { EPROC_DATA } from '$lib/data/eprocData.js';
 	import {
 		appState,
+		getActiveUser,
 		getEntity,
 		ROUTE_TO_PATH,
 		setAuthenticated,
@@ -22,7 +23,7 @@
 	});
 
 	const entity = $derived(getEntity());
-	const user = $derived(EPROC_DATA.users[appState.userRole] || EPROC_DATA.users.md);
+	const user = $derived(getActiveUser());
 	const approvalCount = $derived.by(() => {
 		void appState.badgeTick;
 		return appState.approvals.length;
@@ -84,6 +85,24 @@
 		showToast(`Switched to ${ent.fullName}`, 'info');
 	}
 
+	function goPath(path) {
+		appState.mobileSidebarOpen = false;
+		entityOpen = false;
+		logoutOpen = false;
+		goto(path);
+	}
+
+	function switchRole(roleKey) {
+		if (appState.userRole === roleKey) {
+			logoutOpen = false;
+			return;
+		}
+		appState.userRole = roleKey;
+		const nextUser = getActiveUser();
+		logoutOpen = false;
+		showToast(`Switched profile to ${nextUser.name} (${nextUser.role})`, 'info');
+	}
+
 	function handleLogout() {
 		logoutOpen = false;
 		setAuthenticated(false);
@@ -95,9 +114,16 @@
 		if (!e.target.closest('.entity-switcher-wrap')) entityOpen = false;
 		if (!e.target.closest('.user-menu-wrap')) logoutOpen = false;
 	}
+
+	function onDocKeydown(e) {
+		if (e.key === 'Escape') {
+			entityOpen = false;
+			logoutOpen = false;
+		}
+	}
 </script>
 
-<svelte:document onclick={onDocClick} />
+<svelte:document onclick={onDocClick} onkeydown={onDocKeydown} />
 
 <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
 	<div class="sidebar-header">
@@ -424,7 +450,51 @@
 					<path d="M6 9l6 6 6-6" />
 				</svg>
 			</button>
-			<div class="logout-popover" class:open={logoutOpen} id="userLogoutMenu" role="menu">
+			<div class="logout-popover profile-popover" class:open={logoutOpen} id="userLogoutMenu" role="menu">
+				<button class="pm-item" type="button" role="menuitem" onclick={() => goPath('/settings?tab=profile')}>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+						<circle cx="12" cy="7" r="4" />
+					</svg>
+					<span>Profile settings</span>
+				</button>
+
+				<div class="pm-sep"></div>
+
+				<div class="pm-section-label">Switch user</div>
+				<div class="pm-roles">
+					<button
+						type="button"
+						class="pm-role-btn"
+						class:active={appState.userRole === 'md'}
+						onclick={() => switchRole('md')}
+					>
+						<span class="pm-role-init">NH</span>
+						<span class="pm-role-text">Managing Director</span>
+						{#if appState.userRole === 'md'}
+							<svg class="pm-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
+							</svg>
+						{/if}
+					</button>
+					<button
+						type="button"
+						class="pm-role-btn"
+						class:active={appState.userRole === 'buyer'}
+						onclick={() => switchRole('buyer')}
+					>
+						<span class="pm-role-init">RZ</span>
+						<span class="pm-role-text">Buyer</span>
+						{#if appState.userRole === 'buyer'}
+							<svg class="pm-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
+							</svg>
+						{/if}
+					</button>
+				</div>
+
+				<div class="pm-sep"></div>
+
 				<button class="logout-item" id="logoutBtn" type="button" role="menuitem" onclick={handleLogout}>
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 						<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
