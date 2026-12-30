@@ -1534,7 +1534,7 @@ mark.search-hl {
 .rfq-grow > .matrix-layout { flex: 1; }
 .rfq-grow > .rfq-panel { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
 .rfq-grow > .rfq-panel:not(:last-child) { margin-bottom: 16px; }
-.rfq-grow .rfq-empty-canvas { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.rfq-grow .rfq-empty-canvas { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 
 .rfq-builder-footer {
   margin-top: 16px;
