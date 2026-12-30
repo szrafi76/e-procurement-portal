@@ -3,10 +3,10 @@
 ## Git Branch & Push Workflow (Mandatory)
 
 - **Repository:** `szrafi76/e-procurement-portal` (GitHub)
-- **Default push branch:** `draft01`
-  - Whenever the user asks to push to Git / GitHub, **always push to `draft01`** (never directly to `main`).
+- **Default push branch:** `Pre-Production`
+  - Whenever the user asks to push to Git / GitHub, **always push to `Pre-Production`** (never directly to `main`).
 - **Merging to `main`:**
-  - **Do NOT merge `draft01` (or any other branch) into `main`** unless the user explicitly asks to merge into `main`.
+  - **Do NOT merge `Pre-Production` (or any other branch) into `main`** unless the user explicitly asks to merge into `main`.
   - Do not push directly to `main` unless explicitly requested.
 - **Vercel notes:**
   - `neos-e-procurement` (`prj_BdjFXXVziP0QcYVYovnjO9Su09ir`) is connected to `szrafi76/e-procurement-portal` with Output Directory `e-procurement-svelte/build`.
