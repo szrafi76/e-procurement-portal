@@ -274,24 +274,50 @@ export function exportCsv(filename, rows) {
 	showToast(`Downloaded ${filename}`, 'info');
 }
 
-export function openModal({ title = '', subtitle = '', bodyHtml = '', footerHtml = '' }) {
+let lastModalTrigger = null;
+
+export function openModal({ title = '', subtitle = '', bodyHtml = '', footerHtml = '', variant = '' }) {
 	if (typeof document === 'undefined') return;
+	lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+	const c = document.getElementById('modalContainer');
 	const t = document.getElementById('modalTitle');
 	const s = document.getElementById('modalSubtitle');
 	const b = document.getElementById('modalBody');
 	const f = document.getElementById('modalFooter');
 	const back = document.getElementById('modalBackdrop');
+	if (c) {
+		if (variant) c.dataset.variant = variant;
+		else delete c.dataset.variant;
+	}
 	if (t) t.textContent = title;
 	if (s) s.textContent = subtitle;
 	if (b) b.innerHTML = bodyHtml;
 	if (f) f.innerHTML = footerHtml;
-	if (back) back.classList.remove('hidden');
+	if (back) {
+		back.classList.remove('hidden');
+		back.setAttribute('aria-hidden', 'false');
+	}
+	setTimeout(() => {
+		const focusTarget =
+			c?.querySelector('.modal-footer .btn-primary, .modal-body button, .modal-body input, .modal-close') ||
+			c;
+		focusTarget?.focus?.();
+	}, 20);
 }
 
 export function closeModal() {
 	if (typeof document === 'undefined') return;
 	const back = document.getElementById('modalBackdrop');
-	if (back) back.classList.add('hidden');
+	const c = document.getElementById('modalContainer');
+	if (back) {
+		back.classList.add('hidden');
+		back.setAttribute('aria-hidden', 'true');
+	}
+	if (c) delete c.dataset.variant;
+	if (lastModalTrigger && document.contains(lastModalTrigger)) {
+		lastModalTrigger.focus();
+		lastModalTrigger = null;
+	}
 }
 
 export function updateBadges() {

@@ -2051,21 +2051,69 @@ export function mountRfqBuilder(ctx) {
       updateBadges();
 
       openModal({
+        variant: 'success',
         title: `${newCode} Published`,
         subtitle: `${w.method} is scheduled and ${invitedVendors.length} vendors have been notified via Email & SMS.`,
         bodyHtml: `
-          <div style="text-align:center;margin-bottom:14px">
-            <div class="rfq-success-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
-            <div class="cell-primary">${esc(w.title)}</div>
+          <div class="confirm-hero">
+            <div class="confirm-icon-wrap" aria-hidden="true">
+              <div class="confirm-icon-ripple"></div>
+              <div class="confirm-icon-ring"></div>
+              <div class="confirm-icon-core">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="confirm-check-path" d="M5 12.5l4.2 4.2L19 7" />
+                </svg>
+              </div>
+            </div>
+            <div class="confirm-pill">
+              <span class="confirm-pill-dot" aria-hidden="true"></span>
+              Published &amp; Live
+            </div>
+            <h3 class="confirm-title">${esc(newCode)} Published</h3>
+            <p class="confirm-item-name">${esc(w.title || 'New RFQ Event')}</p>
+            <p class="confirm-desc">${esc(w.method)} scheduled · ${invitedVendors.length} vendors notified via Email &amp; SMS.</p>
           </div>
-          <div class="rfq-preview-box">
-            <div class="kv-row"><span class="kv-key">Notified Vendors</span><span class="kv-val">${invitedVendors.length} Enlisted</span></div>
-            ${excludedWithReason.length ? `<div class="kv-row"><span class="kv-key">Excluded Audit Lock</span><span class="kv-val" style="color:#DC2626">${esc(excludedWithReason[0].name)} · ${esc(excludedWithReason[0].excludeReason)}</span></div>` : ''}
-            <div class="kv-row" style="border-bottom:none"><span class="kv-key">Auction Window</span><span class="kv-val">${esc(w.auctionWindow)}</span></div>
+
+          <div class="confirm-receipt">
+            <div class="confirm-kv">
+              <span class="confirm-k">Notified Vendors</span>
+              <span class="confirm-v">
+                <span class="confirm-chip emerald">${invitedVendors.length} Enlisted</span>
+              </span>
+            </div>
+            ${excludedWithReason.length ? `
+              <div class="confirm-kv">
+                <span class="confirm-k">Excluded (Audit Log)</span>
+                <span class="confirm-v">
+                  <span class="confirm-chip amber">${esc(excludedWithReason[0].name)} · ${esc(excludedWithReason[0].excludeReason)}</span>
+                </span>
+              </div>
+            ` : ''}
+            <div class="confirm-kv last">
+              <span class="confirm-k">Auction Window</span>
+              <span class="confirm-v mono">${esc(w.auctionWindow)}</span>
+            </div>
           </div>
-          ${!isSpot && w.items.length ? `<p class="cell-sub" style="margin:12px 0 0;text-align:center">PR lines ${esc([...new Set(w.items.map(i => i.pr))].join(', '))} are now allocated &amp; locked to ${esc(newCode)}.</p>` : ''}
+
+          ${!isSpot && w.items.length ? `
+            <div class="confirm-lock-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <span>PR ${w.items.length === 1 ? 'line' : 'lines'} <strong>${esc([...new Set(w.items.map(i => i.pr))].join(', '))}</strong> ${w.items.length === 1 ? 'is' : 'are'} allocated &amp; locked to <strong>${esc(newCode)}</strong>.</span>
+            </div>
+          ` : ''}
         `,
-        footerHtml: `<button type="button" class="btn btn-primary btn-block" id="pubDoneBtn">Go to All RFQs ›</button>`
+        footerHtml: `
+          <button type="button" class="btn btn-outline btn-sm confirm-btn-sec" id="pubStayBtn">Close</button>
+          <button type="button" class="btn btn-primary btn-sm confirm-btn-pri" id="pubDoneBtn">Go to All RFQs →</button>
+        `
+      });
+      document.getElementById('pubStayBtn')?.addEventListener('click', () => {
+        state.rfqWiz = null;
+        state.rfqStep = 1;
+        closeModal();
       });
       document.getElementById('pubDoneBtn').onclick = () => {
         state.rfqWiz = null;
